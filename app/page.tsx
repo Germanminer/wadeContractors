@@ -7,13 +7,13 @@ import YoutubeEmbed from '../components/YoutubeEmbed';
 import FacebookPageEmbed from '../components/FacebookPageEmbed';
 
 export const metadata = {
-  title: 'Wade Contractors | Earthmoving, Site Works & Drainage in Te Aroha',
-  description: 'Providing agricultural contracting services in Waikato for over 30 years.',
+  title: 'Agricultural Contractors Waikato | Earthmoving, Site Works & Drainage | Wade Contractors',
+  description: 'Family-run agricultural and earthmoving contractors in Te Aroha, working across the Waikato for over 30 years. Earthworks, site works, drainage, farm tracks and muck spreading.',
   openGraph: {
     url: 'https://www.wadecontractors.co.nz/',
     siteName: 'Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors',
-    title: 'Wade Contractors',
-    description: 'Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors. Phone 0277 250 250. Location Waikato. Earthmoving and site works.',
+    title: 'Agricultural Contractors Waikato | Earthmoving, Site Works & Drainage | Wade Contractors',
+    description: 'Family-run agricultural and earthmoving contractors in Te Aroha, working across the Waikato for over 30 years. Earthworks, site works, drainage, farm tracks and muck spreading.',
     type: 'website',
     images: ['/team.jpg'],
   },
@@ -21,8 +21,42 @@ export const metadata = {
 };
 
 const displayServices = [
-    {src: "/excavator.jpg", text: "Earth moving & Site Works", link: "/services/earth-moving-site-works"},
-    {src: "/culvert.webp", text: "Culverts", link: "/services/culverts"},
+    {
+        src: "/excavator.jpg",
+        text: "Earthmoving & Site Works",
+        link: "/services/earth-moving-site-works",
+        description: "Agricultural earthmoving and site preparation for goat and cow houses, poultry sheds, dairies and stand-off pads. Our laser blades level a site to within 10mm.",
+    },
+    {
+        src: "/servicePics/motorGrader.jpg",
+        text: "Farm Tracks, Races & Tanker Tracks",
+        link: "/services/track-and-race-repairs",
+        description: "We build and repair farm races and tracks with a sound base, good compaction, a crowned surface and drainage. We can also set up a maintenance program.",
+    },
+    {
+        src: "/servicePics/EffluentSpreading.jpg",
+        text: "Effluent & Muck Spreading",
+        link: "/services/effluent-spreading",
+        description: "We spread dairy effluent on paddocks. We also clear shavings from goat houses and chicken sheds, then compost or spread them.",
+    },
+    {
+        src: "/digger.webp",
+        text: "Effluent Pond Construction",
+        link: "/services/effluent-construction",
+        description: "We build and clean effluent storage ponds, positioned for your soil type and ground levels and built to meet consent conditions.",
+    },
+    {
+        src: "/servicePics/LaserDrainage.jpg",
+        text: "Laser Drainage",
+        link: "/services/laser-drainage",
+        description: "Laser-guided drainage and Novo-flow trenching for farm paddocks, with a mole plough and a side unloading gravel bin.",
+    },
+    {
+        src: "/culvert.webp",
+        text: "Culverts & Bridges",
+        link: "/services/culverts",
+        description: "Culverts and bridges for farm crossings. See photos and video of our work.",
+    },
 ];
 
 const slideShowImages = [
@@ -51,13 +85,17 @@ export default function Home() {
             <div className="mx-auto max-w-7xl items-center justify-between p-6 md:flex">
                 <div className="mx-auto max-w-5xl px-6 py-12 text-center text-lg text-gray-800 md:text-xl">
                     <h1 className='mb-5 text-2xl font-semibold'>
-                        Welcome to Wade Contractors
+                        Agricultural and Earthmoving Contractors in the Waikato
                     </h1>
                     <p>
-                        We are a family-based business providing agricultural contracting in the Waikato for over 30
-                        years. As dairy and goat farmers ourselves, we understand your needs and aim to provide
-                        exceptional service. Browse our site for services, photos, and videos — and don't hesitate to
-                        get in touch!
+                        Wade Contractors is a family business near Te Aroha. We have provided agricultural contracting
+                        services in the Waikato for over 30 years. We are dairy and goat farmers ourselves, so we
+                        understand what a job on a working farm needs.
+                    </p>
+                    <p className="mt-4">
+                        Our work covers earthworks, site works, drainage, farm tracks, effluent ponds and muck spreading. We also
+                        have <Link href="/hire" className="underline">machinery for hire</Link> by the day or week,
+                        including a 10 tonne muck spreader.
                     </p>
                     <Link href="about" className='text-sm'>Read more…</Link>
                 </div>
@@ -65,8 +103,11 @@ export default function Home() {
                     <Socials/>
                 </div>
             </div>
-            <div className="mx-auto max-w-7xl px-6 md:py-12">
-                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+            <div className="mx-auto max-w-7xl px-6 pb-12 md:py-12">
+                <h2 className="mb-8 text-center text-2xl font-semibold text-gray-800">
+                    Our earthworks and farm contracting services
+                </h2>
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     {displayServices.map(function (_service, index) {
                         return <Service {..._service} key={index}/>
                     })}
