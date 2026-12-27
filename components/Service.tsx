@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export default function Service({src, text, link}: {src: string; text: string; link: string}) {
+export default function Service({src, text, link, description}: {src: string; text: string; link: string; description?: string}) {
     return (
         <>
             <Link href={link}
@@ -15,6 +15,7 @@ export default function Service({src, text, link}: {src: string; text: string; l
                     <h2 className="text-lg font-semibold text-gray-800 transition group-hover:text-blue-600">
                         {text}
                     </h2>
+                    {description && <p className="mt-2 text-gray-700">{description}</p>}
                 </div>
             </Link>
         </>
