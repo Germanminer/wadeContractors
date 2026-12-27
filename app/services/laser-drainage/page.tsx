@@ -4,6 +4,7 @@ import Slideshow from '../../../components/Slideshow';
 export const metadata = {
   title: 'Laser Drainage | Wade Contractors',
   description: 'Laser Drainage & Novo-flow Trenching · Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors.',
+  alternates: { canonical: '/services/laser-drainage' },
 };
 
 const images: string[] = [

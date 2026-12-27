@@ -7,7 +7,7 @@ import YoutubeEmbed from '../components/YoutubeEmbed';
 import FacebookPageEmbed from '../components/FacebookPageEmbed';
 
 export const metadata = {
-  title: 'Home | Wade Contractors',
+  title: 'Wade Contractors | Earthmoving, Site Works & Drainage in Te Aroha',
   description: 'Providing agricultural contracting services in Waikato for over 30 years.',
   openGraph: {
     url: 'https://www.wadecontractors.co.nz/',
@@ -17,6 +17,7 @@ export const metadata = {
     type: 'website',
     images: ['/team.jpg'],
   },
+  alternates: { canonical: '/' },
 };
 
 const displayServices = [

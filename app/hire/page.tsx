@@ -4,6 +4,7 @@ export const metadata = {
   title: 'Equipment Hire | Wade Contractors',
   description: 'Earthmoving and site works · Track and race repairs · Culverts and Bridges · Effluent Spreading · Family Business. Welcome to Wade Contractors.',
   keywords: 'Equipment Hire, Machinery Rental, Farm Equipment Hire, Earthmoving Equipment, Laser Grader Hire, Construction Equipment Rental, Agricultural Machinery Hire, Heavy Machinery Hire, Rural Equipment Hire, Track and Site Equipment',
+  alternates: { canonical: '/hire' },
 };
 
 const imagePairs = [

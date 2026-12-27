@@ -5,6 +5,7 @@ export const metadata = {
   title: 'About Us | Wade Contractors',
   description: 'The Wade family are dairy farmers as well as being agricultural contractors and it\'s this combination of skill sets which brings a unique understanding of the requirements of their farmer clients.',
   keywords: 'About Us, Company Information, Our Story, Our Team, Business Background, Company History, Mission and Values, Leadership, Meet the Team, Company Overview',
+  alternates: { canonical: '/about' },
 };
 
 export default function About() {

@@ -3,6 +3,7 @@ import YoutubeEmbed from '../../../components/YoutubeEmbed';
 export const metadata = {
   title: 'Laser Grader Hireage | Wade Contractors',
   description: 'Laser Grader Hireage · Family Business. Welcome to Wade Contractors.',
+  alternates: { canonical: '/services/laser-grader-hireage' },
 };
 
 export default function LaserGraderHireage() {

@@ -3,6 +3,7 @@ import VideoPlayer from '../../../components/VideoPlayer';
 export const metadata = {
   title: 'Effluent Spreading | Wade Contractors',
   description: 'Effluent Spreading · Family Business. Welcome to Wade Contractors.',
+  alternates: { canonical: '/services/effluent-spreading' },
 };
 
 export default function EffluentSpreading() {

@@ -1,2 +1,5 @@
 # Allow all search engines to crawl everything
 User-agent: *
+Allow: /
+
+Sitemap: https://www.wadecontractors.co.nz/sitemap.xml

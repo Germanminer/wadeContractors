@@ -3,6 +3,7 @@ import Image from 'next/image';
 export const metadata = {
   title: 'Effluent Pond Construction | Wade Contractors',
   description: 'Effluent Pond Construction · Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors.',
+  alternates: { canonical: '/services/effluent-construction' },
 };
 
 const images = [

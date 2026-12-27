@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <!-- Homepage -->
     <url>
@@ -28,10 +28,41 @@
         <priority>0.7</priority>
         <changefreq>yearly</changefreq>
     </url>
-    <!-- Robots.txt -->
+
+    <!-- Service pages -->
     <url>
-        <loc>https://www.wadecontractors.co.nz/robots.txt</loc>
-        <priority>0.2</priority>
+        <loc>https://www.wadecontractors.co.nz/services/earth-moving-site-works</loc>
+        <priority>0.8</priority>
+        <changefreq>yearly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.wadecontractors.co.nz/services/laser-grader-hireage</loc>
+        <priority>0.8</priority>
+        <changefreq>yearly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.wadecontractors.co.nz/services/effluent-spreading</loc>
+        <priority>0.8</priority>
+        <changefreq>yearly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.wadecontractors.co.nz/services/culverts</loc>
+        <priority>0.8</priority>
+        <changefreq>yearly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.wadecontractors.co.nz/services/laser-drainage</loc>
+        <priority>0.8</priority>
+        <changefreq>yearly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.wadecontractors.co.nz/services/track-and-race-repairs</loc>
+        <priority>0.8</priority>
+        <changefreq>yearly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.wadecontractors.co.nz/services/effluent-construction</loc>
+        <priority>0.8</priority>
         <changefreq>yearly</changefreq>
     </url>
 </urlset>

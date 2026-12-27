@@ -4,6 +4,7 @@ import VideoPlayer from '../../../components/VideoPlayer';
 export const metadata = {
   title: 'Earth Moving & Site Works | Wade Contractors',
   description: 'Earthmoving and site works · Family Business. Welcome to Wade Contractors.',
+  alternates: { canonical: '/services/earth-moving-site-works' },
 };
 
 const boardDrainImages: string[] = [
