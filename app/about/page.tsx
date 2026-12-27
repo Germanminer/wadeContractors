@@ -1,9 +1,10 @@
 import VideoPlayer from '../../components/VideoPlayer';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const metadata = {
-  title: 'About Us | Wade Contractors',
-  description: 'The Wade family are dairy farmers as well as being agricultural contractors and it\'s this combination of skill sets which brings a unique understanding of the requirements of their farmer clients.',
+  title: 'About Wade Contractors | Te Aroha Family Farm Contractors',
+  description: 'Meet the Wade family of Te Aroha: dairy and goat farmers, and agricultural contractors. Earthworks, drainage and effluent work across the Waikato.',
   keywords: 'About Us, Company Information, Our Story, Our Team, Business Background, Company History, Mission and Values, Leadership, Meet the Team, Company Overview',
   alternates: { canonical: '/about' },
 };
@@ -12,7 +13,7 @@ export default function About() {
     return (
         <>
             <div className="mx-auto mb-15 max-w-6xl items-center justify-center p-4">
-                <h1 className="mb-5 text-2xl font-bold text-gray-800">About us</h1>
+                <h1 className="mb-5 text-2xl font-bold text-gray-800">About Wade Contractors</h1>
                 <h2 className="mb-5 text-xl font-bold text-gray-800">Meet the Team</h2>
                 <div className='overflow-hidden'>
                     <Image className="mx-auto scale-150" src="/team.jpg" alt="Photo of the wade contracting team" width={800} height={600} loading="eager"/>
@@ -90,7 +91,10 @@ export default function About() {
                             scoops, an effluent spreader, lazer blade and mole plough.
                         </p>
                         <p>
-                            The company offers its services to clients throughout the Waikato.
+                            The company offers its services to clients throughout the Waikato. See
+                            our <Link href="/services" className="underline">services</Link>, our{' '}
+                            <Link href="/hire" className="underline">machinery for hire</Link>, or the{' '}
+                            <Link href="/" className="underline">Wade Contractors home page</Link>.
                         </p>
                     </div>
                     <VideoPlayer src='/videos/History.mp4' type='video/mp4' />
