@@ -7,13 +7,13 @@ import YoutubeEmbed from '../components/YoutubeEmbed';
 import FacebookPageEmbed from '../components/FacebookPageEmbed';
 
 export const metadata = {
-  title: 'Agricultural & Earthmoving Contractors Waikato | Wade Contractors',
-  description: 'Family-run agricultural and earthmoving contractors in Te Aroha, working across the Waikato for over 30 years. Earthworks, farm tracks, drainage and muck spreading.',
+  title: 'Agricultural Contractors Waikato | Earthmoving, Site Works & Drainage | Wade Contractors',
+  description: 'Family-run agricultural and earthmoving contractors in Te Aroha, working across the Waikato for over 30 years. Earthworks, site works, drainage, farm tracks and muck spreading.',
   openGraph: {
     url: 'https://www.wadecontractors.co.nz/',
     siteName: 'Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors',
-    title: 'Agricultural & Earthmoving Contractors Waikato | Wade Contractors',
-    description: 'Family-run agricultural and earthmoving contractors in Te Aroha, working across the Waikato for over 30 years. Earthworks, farm tracks, drainage and muck spreading.',
+    title: 'Agricultural Contractors Waikato | Earthmoving, Site Works & Drainage | Wade Contractors',
+    description: 'Family-run agricultural and earthmoving contractors in Te Aroha, working across the Waikato for over 30 years. Earthworks, site works, drainage, farm tracks and muck spreading.',
     type: 'website',
     images: ['/team.jpg'],
   },
@@ -93,7 +93,7 @@ export default function Home() {
                         understand what a job on a working farm needs.
                     </p>
                     <p className="mt-4">
-                        Our work covers earthworks, farm tracks, drainage, effluent ponds and muck spreading. We also
+                        Our work covers earthworks, site works, drainage, farm tracks, effluent ponds and muck spreading. We also
                         have <Link href="/hire" className="underline">machinery for hire</Link> by the day or week,
                         including a 10 tonne muck spreader.
                     </p>
