@@ -4,6 +4,7 @@ export const metadata = {
   title: 'Services | Wade Contractors',
   description: 'Earthmoving | Effluent management | Precision levelling · Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors.',
   keywords: 'Agricultural Contracting, Farm Services, Earth Moving, Site Works, Culverts and Bridges, Effluent Spreading, Track and Race Repairs, Laser Grader Hire, Laser Drainage, Farm earthmoving services, Agricultural site preparation, Bridge and culvert construction, Effluent management services, Farm track maintenance, Race track repairs, Precision laser grading, Drainage solutions for farms, Rural contracting services',
+  alternates: { canonical: '/services' },
 };
 
 const services = [

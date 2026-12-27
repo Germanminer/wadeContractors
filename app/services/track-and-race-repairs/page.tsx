@@ -3,6 +3,7 @@ import VideoPlayer from '../../../components/VideoPlayer';
 export const metadata = {
   title: 'Track & Race Repairs | Wade Contractors',
   description: 'Track and Race Repairs · Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors.',
+  alternates: { canonical: '/services/track-and-race-repairs' },
 };
 
 const videoTextPairs: {src: string; text: string}[] = [

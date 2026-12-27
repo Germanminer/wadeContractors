@@ -4,6 +4,7 @@ import VideoPlayer from '../../../components/VideoPlayer';
 export const metadata = {
   title: 'Culverts | Wade Contractors',
   description: 'Culverts and Bridges · Wade Contractors - Earthmoving, effluent management, laser drainage Waikato farm contractors.',
+  alternates: { canonical: '/services/culverts' },
 };
 
 const slideShowImages: string[] = [

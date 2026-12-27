@@ -4,6 +4,7 @@ import Footer from '../components/Footer';
 import ContactFormInjector from '../components/ContactFormInjector';
 
 export const metadata = {
+  metadataBase: new URL('https://www.wadecontractors.co.nz'),
   title: 'Wade Contractors | Earthmoving, Site Works & Drainage in Te Aroha',
   description: 'Professional earthmoving, site works, culverts, effluent spreading, track repairs, and laser drainage services in Te Aroha, New Zealand.',
 };
