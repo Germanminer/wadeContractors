@@ -1,0 +1,23 @@
+# Local settings. `pnpm setup-site` writes .dev.vars for you. Git ignores .dev.vars.
+# `pnpm dev`, `pnpm preview` and the payload CLI read these values.
+# Never put them in a .env file: OpenNext copies .env values into the Worker bundle.
+# On Cloudflare, use `pnpm exec wrangler secret put <NAME> --env production` instead.
+
+# Long random values. Use a different value for each environment:
+# node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+PAYLOAD_SECRET=
+PREVIEW_SECRET=
+
+# The site's one canonical address. Login emails, previews and the sitemap use it.
+PAYLOAD_SERVER_URL=http://localhost:3000
+
+# Optional. Contact form messages and password reset emails through Resend. Without both values, nothing is sent:
+# a password reset email is written to the dev server log, and a contact form message is saved as "Failed".
+RESEND_API_KEY=
+# A sender on the domain that you verified in Resend, for example: website@example.co.nz
+EMAIL_FROM_ADDRESS=
+
+# The first admin login. `pnpm setup-site` makes this user on the local and the production database.
+# Keep a copy in your password manager.
+ADMIN_EMAIL=admin@pascalburri.co.nz
+ADMIN_PASSWORD=

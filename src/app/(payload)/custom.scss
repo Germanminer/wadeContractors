@@ -1,0 +1,119 @@
+// Admin panel branding (Pascal Burri). Payload reads these CSS variables.
+// Accent #ff6a2b with white text is 2.86:1, which fails WCAG AA for button text.
+// So buttons and other text on orange use the dark text colour #111111 (6.61:1).
+
+:root {
+	--pb-accent: #ff6a2b;
+	--pb-accent-hover: #ff8352;
+	--pb-text: #111111;
+	--pb-bg-light: #fbfaf7;
+	--pb-bg-dark: #0e0e0e;
+}
+
+html[data-theme="light"] {
+	--theme-bg: var(--pb-bg-light);
+	--theme-text: var(--pb-text);
+	--theme-elevation-0: var(--pb-bg-light);
+	--theme-elevation-1000: var(--pb-text);
+	--theme-input-bg: #ffffff;
+}
+
+html[data-theme="dark"] {
+	--theme-bg: var(--pb-bg-dark);
+	--theme-elevation-0: var(--pb-bg-dark);
+	--theme-input-bg: #171717;
+}
+
+// Primary buttons: orange with dark text, in both themes.
+.btn--style-primary {
+	--bg-color: var(--pb-accent);
+	--color: var(--pb-text);
+	--hover-bg: var(--pb-accent-hover);
+	--hover-color: var(--pb-text);
+	--box-shadow: none;
+	--hover-box-shadow: none;
+
+	// Payload's styles sit in a CSS layer, so this unlayered rule would also win for disabled buttons.
+	&.btn--disabled {
+		--bg-color: var(--theme-elevation-200);
+		--color: var(--theme-elevation-800);
+		--hover-bg: var(--bg-color);
+		--hover-color: var(--color);
+	}
+}
+
+// Keyboard focus in the accent colour.
+:focus-visible {
+	outline-color: var(--pb-accent);
+}
+
+.pb-logo {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.pb-logo__mark {
+	border-radius: 14px;
+}
+
+.pb-logo__text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+}
+
+.pb-logo__title {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--theme-text);
+}
+
+.pb-icon {
+	border-radius: 6px;
+	display: block;
+}
+
+.pb-logout {
+	margin: 0;
+	white-space: nowrap;
+}
+
+/*
+ * Live Preview button (next to "Save Draft"): Payload shows only an eye icon. Add the word, so staff
+ * can see what it does. The text is CSS only: the button keeps Payload's own accessible name.
+ */
+.live-preview-toggler {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--base) * 0.3);
+	width: auto;
+	padding: 0 calc(var(--base) * 0.5);
+	color: var(--theme-text);
+
+	.icon {
+		position: static;
+		transform: none;
+	}
+
+	&::after {
+		content: "Preview";
+		font-weight: 600;
+		white-space: nowrap;
+	}
+}
+
+.live-preview-toggler--active::after {
+	content: "Close preview";
+}
+
+.pb-powered-by {
+	margin: calc(var(--base) * 2) 0 0;
+	text-align: center;
+	font-size: 12px;
+	color: var(--theme-elevation-500);
+
+	a {
+		color: inherit;
+	}
+}
