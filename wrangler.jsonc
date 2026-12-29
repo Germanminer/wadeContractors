@@ -69,12 +69,12 @@
 		},
 		"production": {
 			"name": "wade-contractors",
-			// The custom domain. `pnpm setup-site` writes it here as a comment. Remove the comment marks to go live
-			// on it. The domain must be an active zone in the same Cloudflare account.
-			// "routes": [{ "pattern": "www.wadecontractors.co.nz", "custom_domain": true }],
+			// The custom domain. The Worker serves the site on it.
+			// The domain must be an active zone in the same Cloudflare account.
+			"routes": [{ "pattern": "www.wadecontractors.co.nz", "custom_domain": true }],
 			"vars": {
 				// The site's one canonical address. Login emails, previews and the sitemap use it.
-				"PAYLOAD_SERVER_URL": "https://wade-contractors.germanminer12.workers.dev",
+				"PAYLOAD_SERVER_URL": "https://www.wadecontractors.co.nz",
 				// Lets the developer's dashboard read the contact form and open /admin (src/lib/forms/dashboard-key.ts). It is a public key,
 				// not a secret. Copy it from the dashboard: Settings, "Client websites". Empty: the dashboard has no access.
 				"DASHBOARD_PUBLIC_KEY": "b_nwIuVVjcq4F1_j21A6Rw_AzTxyrHAYRGSD7zlfN0g",
