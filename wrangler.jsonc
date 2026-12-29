@@ -1,0 +1,119 @@
+/**
+ * Wrangler config. Reference: https://developers.cloudflare.com/workers/wrangler/configuration/
+ *
+ * `pnpm setup-site` writes the Worker name and replaces the __PLACEHOLDER__ values in this file.
+ * Top level: LOCAL ONLY. `pnpm dev`, `next build` and the `payload` CLI read it, and Wrangler keeps the
+ * data in .wrangler/state. The ids are placeholders, so a deploy of the top level fails instead of
+ * writing to a real database.
+ * "env.production": the real Cloudflare resources. `pnpm run deploy` uses it.
+ * See src/payload.config.ts, "WHICH DATABASE A COMMAND USES".
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "wade-contractors",
+	// worker.ts wraps .open-next/worker.js: it adds resized Payload photos and login rate limits.
+	"main": "worker.ts",
+	// Cloudflare rejects a Worker that uses too much CPU time at startup (error 10021). A smaller file starts faster.
+	"minify": true,
+	"compatibility_date": "2026-11-27",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": { "binding": "ASSETS", "directory": ".open-next/assets", "html_handling": "none", "run_worker_first": ["/videos/*"] },
+	// Image resizing for next/image. See https://opennext.js.org/cloudflare/howtos/image
+	"images": { "binding": "IMAGES" },
+	// Self-reference for the page cache. The service name must match the Worker name.
+	"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "wade-contractors" }],
+	"d1_databases": [
+		{ "binding": "D1", "database_name": "wade-contractors-cms-local", "database_id": "local-only-not-a-real-database" }
+	],
+	"r2_buckets": [{ "binding": "R2", "bucket_name": "wade-contractors-cms-local" }],
+	"observability": { "enabled": true },
+	"upload_source_maps": true,
+
+	/**
+	 * Cloudflare environments. Bindings are not inherited, so each block lists all of them.
+	 * "remote": true lets local commands (payload CLI, next build) reach the resources, but only when
+	 * CLOUDFLARE_ENV names the environment.
+	 * Cache bindings (NEXT_INC_CACHE_R2_BUCKET, NEXT_TAG_CACHE_D1, NEXT_CACHE_DO_QUEUE): open-next.config.ts.
+	 * Secrets (PAYLOAD_SECRET, PREVIEW_SECRET, RESEND_API_KEY): wrangler secret put <NAME> --env <name>.
+	 * All R2 buckets stay private: no r2.dev address, no public domain.
+	 */
+	"env": {
+		/**
+		 * LOCAL ONLY: `pnpm preview`. The same local database and bucket as the top level, plus the page
+		 * cache bindings. `next dev` and the `payload` CLI read the top level and cannot run the Durable
+		 * Object, so these are not at the top level. A deploy with --env preview fails at the placeholder ids.
+		 */
+		"preview": {
+			"name": "wade-contractors-preview",
+			"assets": { "binding": "ASSETS", "directory": ".open-next/assets", "html_handling": "none", "run_worker_first": ["/videos/*"] },
+			"images": { "binding": "IMAGES" },
+			"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "wade-contractors-preview" }],
+			"d1_databases": [
+				{ "binding": "D1", "database_name": "wade-contractors-cms-local", "database_id": "local-only-not-a-real-database" },
+				{
+					"binding": "NEXT_TAG_CACHE_D1",
+					"database_name": "wade-contractors-cache-tags-local",
+					"database_id": "local-only-not-a-real-cache-database"
+				}
+			],
+			"r2_buckets": [
+				{ "binding": "R2", "bucket_name": "wade-contractors-cms-local" },
+				{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "wade-contractors-cache-local" }
+			],
+			"ratelimits": [
+				{ "name": "AUTH_LOGIN_LIMIT", "namespace_id": "9001", "simple": { "limit": 10, "period": 60 } },
+				{ "name": "AUTH_EMAIL_LIMIT", "namespace_id": "9002", "simple": { "limit": 3, "period": 60 } }
+			],
+			"durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+			"migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }]
+		},
+		"production": {
+			"name": "wade-contractors",
+			// The custom domain. `pnpm setup-site` writes it here as a comment. Remove the comment marks to go live
+			// on it. The domain must be an active zone in the same Cloudflare account.
+			// "routes": [{ "pattern": "www.wadecontractors.co.nz", "custom_domain": true }],
+			"vars": {
+				// The site's one canonical address. Login emails, previews and the sitemap use it.
+				"PAYLOAD_SERVER_URL": "https://wade-contractors.germanminer12.workers.dev",
+				// Lets the developer's dashboard read the contact form and open /admin (src/lib/forms/dashboard-key.ts). It is a public key,
+				// not a secret. Copy it from the dashboard: Settings, "Client websites". Empty: the dashboard has no access.
+				"DASHBOARD_PUBLIC_KEY": "b_nwIuVVjcq4F1_j21A6Rw_AzTxyrHAYRGSD7zlfN0g",
+				// The sender of contact form messages and password reset emails. The domain is verified in Resend.
+				"EMAIL_FROM_ADDRESS": "contact-form.wade-contractors@mail.pascalburri.co.nz"
+			},
+			"assets": { "binding": "ASSETS", "directory": ".open-next/assets", "html_handling": "none", "run_worker_first": ["/videos/*"] },
+			"images": { "binding": "IMAGES" },
+			"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "wade-contractors" }],
+			"d1_databases": [
+				{
+					"binding": "D1",
+					"database_name": "wade-contractors-cms",
+					"database_id": "3c6eeeaa-a779-4d87-b4c3-8b05771154fe",
+					"remote": true
+				},
+				{
+					"binding": "NEXT_TAG_CACHE_D1",
+					"database_name": "wade-contractors-cache-tags",
+					"database_id": "a3dc50d3-bb8e-45f1-a73e-2c9f7282fa9d",
+					"remote": true
+				}
+			],
+			"r2_buckets": [
+				{ "binding": "R2", "bucket_name": "wade-contractors-cms", "remote": true },
+				{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "wade-contractors-cache", "remote": true }
+			],
+			// CPU time for one request (Workers Paid plan). agplus measured 337 ms at most (admin login page).
+			// A runaway request stops here.
+			"limits": { "cpu_ms": 2000 },
+			// Login and password reset limits for each visitor IP address (worker.ts). The ids must be unique
+			// in the Cloudflare account, so `pnpm setup-site` picks random ones.
+			"ratelimits": [
+				{ "name": "AUTH_LOGIN_LIMIT", "namespace_id": "728245", "simple": { "limit": 10, "period": 60 } },
+				{ "name": "AUTH_EMAIL_LIMIT", "namespace_id": "932967", "simple": { "limit": 3, "period": 60 } }
+			],
+			"durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+			"migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }]
+		}
+		// @staging-env: `pnpm add-staging` adds the staging block here.
+	}
+}
